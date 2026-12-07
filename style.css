@@ -57,3 +57,20 @@ dialog[open] .row:nth-child(3){animation-delay:70ms}
 @keyframes noeraRay{0%,75%,100%{opacity:1;scale:1}27%{opacity:.22;scale:.87}52%{opacity:1;scale:1.04}}
 
 @media(max-width:700px){.spark,.ray{transform-origin:28.85% 26.42%}}
+.card .art:before,.card .art:after{display:none}
+.card .art{height:155px;background:radial-gradient(ellipse at 45% 32%,#355949,#234537);color:#f6f3d5}
+.g1 .art{background:radial-gradient(ellipse at 50% 35%,#e5ebd6,#cddbbf);color:#324f37}
+.g2 .art{background:radial-gradient(ellipse at 55% 40%,#c6d7ca,#a9c2b4);color:#21493c}
+.art .paper,.art .flecks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.art .paper{mix-blend-mode:overlay;opacity:.56}
+.art .flecks{opacity:.76;stroke-width:1.6;filter:blur(.25px)}
+.art .sketch{display:grid;place-items:center;width:100%;height:100%;pointer-events:none}
+.art .atom{width:158px;height:112px}
+.art .quill{width:310px;height:122px}
+.art i.cases{gap:0;rotate:-5deg}
+.art .cases span{width:58px}
+.art .cases svg{width:64px;height:86px}
+.art .edition{opacity:.9;font-size:16px}
+.card:hover .art svg,.card:hover .art i{transform:none}
+@media(max-width:700px){.card .art{height:145px}}
+@media(max-width:960px) and (min-width:701px){.art .flecks{opacity:.35}.art .sketch{scale:.84}}

@@ -35,9 +35,24 @@ function library(){
 }
 const find=id=>all.find(x=>x.id===id)
 function row(x){return '<a class="row" href="#'+x.id+'"><small>'+label(x.g)+' · '+(x.i+1)+'</small><span>'+x.title+'</span>'+icon(done.includes(x.id)?'check':'next')+'</a>'}
+function chalkCover(g){
+ const grain='<svg class="paper" width="100%" height="100%"><defs><filter id="dust'+g+'"><feTurbulence type="fractalNoise" baseFrequency=".67" numOctaves="3" stitchTiles="stitch"/></filter><filter id="chalk'+g+'" x="-30%" y="-40%" width="160%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".36" numOctaves="3" seed="7" result="tooth"/><feDisplacementMap in="SourceGraphic" in2="tooth" scale="2.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs><rect width="100%" height="100%" filter="url(#dust'+g+')"/></svg>'
+ const flecks='<svg class="flecks" viewBox="0 0 320 150"><path d="M64 85q5-1 6-10 0 9 6 10-6 0-6 9-1-8-6-9M243 37q6 0 7-9 0 8 6 9-6 0-7 8 0-7-6-8M260 99l1 5m-3-2 6-1M87 42l1 5m-3-2 6-1"/><path stroke-width="3" d="M52 63h.3M234 110h.2M270 67h.1M97 116h.2"/></svg>'
+ const paths=(d,w=2)=>'<path d="'+d+'" stroke-width="'+w+'"/><path d="'+d+'" stroke-width="'+(w*.56)+'" opacity=".58" transform="translate(1.1 -.8)"/>'
+ const orbit='M72 0C72 14 36 25 -2 24S-73 15 -72 0C-71 -15 -33 -25 3 -24S72 -14 72 0Z'
+ const atom='<svg class="atom" viewBox="0 0 180 120"><g transform="translate(90 60)">'+[0,60,-60].map(a=>'<g transform="rotate('+a+')">'+paths(orbit,1.65)+'</g>').join('')+'<circle r="8" fill="currentColor"/><circle class="electron" cx="0" cy="0" transform="translate(66 9.59)" r="4.3" fill="currentColor"/></g></svg>'
+ const upper='M5 72Q19 45 40 8Q43 31 52 71M15 51Q32 47 49 47M1 73L13 71M43 72L59 70'
+ const lower='M49 36Q40 27 26 36C9 47 7 74 20 72Q34 71 48 35Q38 68 45 71Q50 74 58 62'
+ function letter(big){return '<b><svg viewBox="0 0 64 86">'+paths(big?upper:lower,3.6)+paths(big?'M41 13Q43 43 49 70M43 27L53 69':'M46 39Q30 72 44 72M28 34Q8 48 16 68',2.4)+'</svg></b>'}
+ const letters='<i class="cases"><span>'+letter(true)+letter(false)+'</span><span>'+letter(false)+letter(true)+'</span></i>'
+ const feather='M44 103Q72 68 135 18Q103 18 79 41L78 53L74 46Q56 65 57 88Q88 84 105 64L93 65L111 58Q129 34 135 18'
+ const barbs='M61 82l3-16M65 78l4-20M71 73l3-18M77 67l12-31M83 62l14-31M90 56l18-28M100 48l20-24M68 79l23-9M75 73l19-8M83 66l25-12M90 59l24-12M96 52l24-12M103 46l19-11M110 40l16-10'
+ const pen='<svg class="quill" viewBox="-68 0 316 120"><path class="ink" pathLength="1" d="M44 103Q74 101 112 105T151 102"/><g class="nib">'+paths(feather,2.5)+paths(barbs,1.65)+'</g></svg>'
+ return grain+flecks+'<div class="sketch" style="filter:url(#chalk'+g+')">'+[atom,letters,pen][g]+'</div>'
+}
 function cover(g){
  let a=groups[g],n=g===2?a.length:12,x=find(get('last'+g,''))||a[0],count=a.slice(0,n).filter(y=>done.includes(y.id)).length
- return '<a class="card g'+g+'" href="#'+x.id+'"><div class="art" aria-hidden="true"><span class="edition">0'+(g+1)+'</span>'+(g===0?'<svg viewBox="0 0 180 120"><g transform="translate(90 60)"><ellipse rx="72" ry="24"/><ellipse rx="72" ry="24" transform="rotate(60)"/><ellipse rx="72" ry="24" transform="rotate(-60)"/><circle r="7" fill="currentColor"/><circle class="electron" cx="0" cy="0" transform="translate(66 9.59)" r="4" fill="currentColor"/></g></svg>':g===1?'<i class="cases"><span><b>A</b><b>a</b></span><span><b>a</b><b>A</b></span></i>':'<svg class="quill" viewBox="-68 0 316 120"><path class="ink" pathLength="1" d="M44 103Q74 101 112 105T151 102"/><g class="nib"><path d="M44 103Q72 68 135 18Q103 18 79 41L78 53L74 46Q56 65 57 88Q88 84 105 64L93 65L111 58Q129 34 135 18"/><path d="M64 79l5-20M72 72l1-14M79 66l17-33M90 56l18-28M100 48l20-24M67 79l24-9M82 66l26-12M96 52l24-12M110 40l16-10"/></g></svg>')+'</div><small>'+[t('10 клас · 12 параграфів','Grade 10 · 12 chapters'),t('12 уроків','12 lessons'),t('Довідник','Reference')+' · '+n][g]+'</small><h2>'+[t('Органічна хімія','Organic chemistry'),t('Англійська мова','English language'),t('Граматика','Grammar')][g]+'</h2><div class="line"><b style="width:'+100*count/n+'%"></b></div><div class="foot">'+count+' / '+n+icon('next')+'</div></a>'
+ return '<a class="card g'+g+'" href="#'+x.id+'"><div class="art" aria-hidden="true"><span class="edition">0'+(g+1)+'</span>'+chalkCover(g)+'</div><small>'+[t('10 клас · 12 параграфів','Grade 10 · 12 chapters'),t('12 уроків','12 lessons'),t('Довідник','Reference')+' · '+n][g]+'</small><h2>'+[t('Органічна хімія','Organic chemistry'),t('Англійська мова','English language'),t('Граматика','Grammar')][g]+'</h2><div class="line"><b style="width:'+100*count/n+'%"></b></div><div class="foot">'+count+' / '+n+icon('next')+'</div></a>'
 }
 function home(){
  let last=find(get('last',''))
@@ -130,11 +145,15 @@ function watchCovers(){
     running.push(node.animate(frames,{duration:cycle,iterations:desktop?(index===0&&duration===2350?2:1):Infinity,delay:wait+delay,easing}))
    }
    const sample=(n,fn)=>Array.from({length:n+1},(_,i)=>fn(i/n))
+   const lights=card.querySelector('.flecks')
+   animate(lights,[{opacity:.76},{opacity:.22},{opacity:1},{opacity:.76}],2100)
    if(index===0){
     const dot=card.querySelector('.electron')
+    const track=card.querySelector('.atom path')
+    const distance=track.getTotalLength()
     animate(dot,sample(100,t=>{
-     const angle=Math.acos(66/72)+2*Math.PI*t
-     return {transform:'translate('+72*Math.cos(angle)+'px,'+24*Math.sin(angle)+'px)'}
+     const point=track.getPointAtLength(distance*((t+.045)%1))
+     return {transform:'translate('+point.x+'px,'+point.y+'px)'}
     }),4700,0,'linear')
     animate(card.querySelector('circle'),[{transform:'scale(1)'},{transform:'scale(1.17)'},{transform:'scale(1)'}],2350)
    }else if(index===1){
