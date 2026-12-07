@@ -49,7 +49,7 @@ function chalkCover(g){
  const feather='M44 103Q72 68 135 18Q103 18 79 41L78 53L74 46Q56 65 57 88Q88 84 105 64L93 65L111 58Q129 34 135 18'
  const barbs='M61 82l3-16M65 78l4-20M71 73l3-18M77 67l12-31M83 62l14-31M90 56l18-28M100 48l20-24M68 79l23-9M75 73l19-8M83 66l25-12M90 59l24-12M96 52l24-12M103 46l19-11M110 40l16-10'
  const pen='<svg class="quill" viewBox="-68 0 316 120"><path class="ink" pathLength="1" d="M44 103Q74 101 112 105T151 102"/><g class="nib">'+paths(feather,2.5)+paths(barbs,1.65)+'</g></svg>'
- return grain+flecks+'<div class="sketch" style="filter:url(#chalk'+g+')">'+[atom,letters,pen,'<svg viewBox="0 0 180 120"><path d="M38 18v77h108M44 85Q95 39 139 33M45 30Q101 34 138 88" stroke="currentColor" stroke-width="3" fill="none"/></svg>'][g]+'</div>'
+ return grain+flecks+'<div class="sketch" style="filter:url(#chalk'+g+')">'+[atom,letters,pen,'<svg class="growth" viewBox="0 0 180 120">'+paths('M32 15L31 98L151 97M45 92V74H61V92M77 92V60H93V92M109 92V45H125V92',2)+'<path class="growth-line" pathLength="1" stroke-dasharray="1" stroke-width="3" d="M41 62Q75 54 95 39T142 13L129 12M142 13L138 25"/></svg>'][g]+'</div>'
 }
 function cover(g){
  let a=groups[g],n=g>=2?a.length:12,x=find(get('last'+g,''))||a[0],count=a.slice(0,n).filter(y=>done.includes(y.id)).length
@@ -57,13 +57,13 @@ function cover(g){
 }
 function home(){
  let last=find(get('last',''))
- main.innerHTML='<div class="home"><section class="hero"><div><small>'+icon('book')+t('Особиста бібліотека','Personal library')+'</small><h1>'+t('Що почитаємо?','What shall we read?')+'</h1><p>'+t('Від будови молекул до будови речень.','From the structure of molecules to the structure of sentences.')+'</p><a class="primary" href="#'+(last?.id||'chem/1')+'">'+(last?t('Продовжити','Resume')+' · '+(last.short||last.title):t('Почати з хімії','Start chemistry'))+icon('next')+'</a></div>'+'<div class="scene">'+$('#drawing').innerHTML+'<b>✦</b><b>✦</b></div>'+'</section><div class="course-heading"><h2>'+t('Мої курси','My courses')+'</h2><button id="motion"></button></div><div class="cards">'+[0,1,2,3].map(cover).join('')+'</div></div>'
+ main.innerHTML='<div class="home"><section class="hero"><div><small>'+icon('book')+t('Особиста бібліотека','Personal library')+'</small><h1>'+t('Що почитаємо?','What shall we read?')+'</h1><p>'+t('Хімія, англійська й економіка у твоєму темпі.','Chemistry, English and economics at your own pace.')+'</p><a class="primary" href="#'+(last?.id||'chem/1')+'">'+(last?t('Продовжити','Resume')+' · '+(last.short||last.title):t('Почати з хімії','Start chemistry'))+icon('next')+'</a></div>'+'<div class="scene">'+$('#drawing').innerHTML+'<b>✦</b><b>✦</b></div>'+'</section><div class="course-heading"><h2>'+t('Мої курси','My courses')+'</h2><button id="motion"></button></div><div class="cards">'+[0,1,2,3].map(cover).join('')+'</div></div>'
  watchCovers()
 }
 function reader(x){
  active=x;put('last',x.id);put('last'+x.g,x.id)
  let a=groups[x.g],next=a[x.i+1],prev=a[x.i-1]
- main.innerHTML='<div class="layout"><aside><select id="course" aria-label="Course">'+groups.map((g,i)=>'<option value="'+i+'" '+(x.g===i?'selected':'')+'>'+label(i)+'</option>').join('')+'</select>'+a.map((y,i)=>(a[i-1]?.section!==y.section?'<small>'+y.section+'</small>':'')+'<a href="#'+y.id+'" class="'+(y===x?'current':'')+'"><span>'+(done.includes(y.id)?'✓':String(i+1).padStart(2,'0'))+'</span>'+(y.short||y.title)+'</a>').join('')+'</aside><article><div class="tools"><button id="contents">'+icon('book')+t('Зміст','Contents')+'</button><small>'+label(x.g)+' / '+(x.i+1)+'</small><button id="size">Aa</button><button id="save" aria-label="'+t('Закладка','Bookmark')+'">'+icon('save')+'</button></div><h1>'+x.title+'</h1><div class="meta">'+(x.g===0?'М. Савчин · 10 клас · 2018 '+(pages[x.i]?' · с. '+pages[x.i]:'')+'  ·  ':x.g===2?'Українською · ':'')+Math.max(1,Math.ceil(x.body.replace(/<[^>]+>/g,' ').split(/\s+/).length/170))+t(' хв читання',' min read')+'</div><div class="prose" lang="'+(x.g===1?lang.value:'uk')+'">'+x.body+'</div><footer><button id="mark"></button><div class="foot">'+(prev?'<a href="#'+prev.id+'">← '+t('Назад','Back')+'</a>':'')+'<a class="primary" href="#'+(next?.id||'home')+'">'+(next?t('Далі','Next'):t('Бібліотека','Library'))+icon('next')+'</a></div></footer></article><div id="meter"></div></div>'
+ main.innerHTML='<div class="layout"><aside><select id="course" aria-label="Course">'+groups.map((g,i)=>'<option value="'+i+'" '+(x.g===i?'selected':'')+'>'+label(i)+'</option>').join('')+'</select>'+a.map((y,i)=>(a[i-1]?.section!==y.section?'<small>'+y.section+'</small>':'')+'<a href="#'+y.id+'" class="'+(y===x?'current':'')+'"><span>'+(done.includes(y.id)?'✓':String(i+1).padStart(2,'0'))+'</span>'+(y.short||y.title)+'</a>').join('')+'</aside><article><div class="tools"><button id="contents">'+icon('book')+t('Зміст','Contents')+'</button><small>'+label(x.g)+' / '+(x.i+1)+'</small><button id="size">Aa</button><button id="save" aria-label="'+t('Закладка','Bookmark')+'">'+icon('save')+'</button></div><h1>'+x.title+'</h1><div class="meta">'+(x.g===0?'М. Савчин · 10 клас · 2018 '+(pages[x.i]?' · с. '+pages[x.i]:'')+'  ·  ':x.g===3?x.section+' · ':x.g===2?'Українською · ':'')+Math.max(1,Math.ceil(x.body.replace(/<[^>]+>/g,' ').split(/\s+/).length/170))+t(' хв читання',' min read')+'</div><div class="prose" lang="'+(x.g===1?lang.value:'uk')+'">'+x.body+'</div><footer><button id="mark"></button><div class="foot">'+(prev?'<a href="#'+prev.id+'">← '+t('Назад','Back')+'</a>':'')+'<a class="primary" href="#'+(next?.id||'home')+'">'+(next?t('Далі','Next'):t('Бібліотека','Library'))+icon('next')+'</a></div></footer></article><div id="meter"></div></div>'
  $('#course').onchange=e=>location.hash=get('last'+e.target.value,groups[e.target.value][0].id)
  $('#contents').onclick=()=>main.classList.toggle('open')
  $('aside').onclick=e=>{if(e.target.closest('a'))main.classList.remove('open')}
@@ -128,13 +128,13 @@ function watchCovers(){
  control.onclick=()=>{
   put('coverMotion',!enabled())
   labelMotion()
-  document.querySelectorAll('.card:not(.g3)').forEach(card=>card.syncMotion(card.inView))
+  document.querySelectorAll('.card').forEach(card=>card.syncMotion(card.inView))
  }
  const introEnd=$('#splash').getAnimations().some(a=>a.playState==='running')?1760:0
  covers=new IntersectionObserver(entries=>{
   for(const e of entries)e.target.syncMotion(e.isIntersecting)
  },{threshold:0})
- document.querySelectorAll('.card:not(.g3)').forEach((card,index)=>{
+ document.querySelectorAll('.card').forEach((card,index)=>{
   let running=[]
   function play(wait){
    const animate=(node,frames,duration,delay=0,easing='cubic-bezier(.32,0,.2,1)')=>{
@@ -168,6 +168,9 @@ function watchCovers(){
       animate(node,[{...a,offset:0},{...a,offset:first-.095},{...b,offset:first},{...b,offset:second-.095},{...a,offset:second},{...a,offset:1}].map(f=>({...f,easing:'ease-in-out'})),5200,0,'linear')
      })
     })
+   }else if(index===3){
+    const trace=card.querySelector('.growth-line')
+    animate(trace,[{strokeDashoffset:1},{strokeDashoffset:0,offset:.68},{strokeDashoffset:0}],2450)
    }else{
     const ink=card.querySelector('.ink'),pen=card.querySelector('.nib'),len=ink.getTotalLength()
     animate(ink,[{strokeDashoffset:0},{strokeDashoffset:1,offset:.12},{strokeDashoffset:0}],1250,0,'linear')
@@ -203,7 +206,7 @@ function watchCovers(){
  })
 }
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>{
- document.querySelectorAll('.card:not(.g3)').forEach(card=>{if(!card.labelMotion)return;card.labelMotion();card.syncMotion(card.inView)})
+ document.querySelectorAll('.card').forEach(card=>{if(!card.labelMotion)return;card.labelMotion();card.syncMotion(card.inView)})
 })
 // All layers share the original texture, size and registration.
 {

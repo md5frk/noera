@@ -74,3 +74,43 @@ dialog[open] .row:nth-child(3){animation-delay:70ms}
 .card:hover .art svg,.card:hover .art i{transform:none}
 @media(max-width:700px){.card .art{height:145px}}
 @media(max-width:960px) and (min-width:701px){.art .flecks{opacity:.35}.art .sketch{scale:.84}}
+
+.g3 .art{background:radial-gradient(ellipse at 45% 35%,#f4e6c9,#e8d5ab);color:#73502d}
+.art .growth{width:165px;height:120px}
+@media(min-width:1000px){.home{max-width:1250px}.cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.card h2{font-size:clamp(21px,2.1vw,27px)}}
+@media(min-width:701px) and (max-width:999px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.econ-body>p:first-child{font-size:1.13em;line-height:1.55;color:#38573e}
+.econ-body .eq{border-radius:3px 12px 12px 3px;font-size:1.04em}
+.econ-body table{font-variant-numeric:tabular-nums}
+.econ-body td,.econ-body th{padding:10px 12px}
+.econ-body tr:nth-child(even){background:#f3f5ed}
+.econ-body .tablewrap{background:#fffef9}
+.econ-graph,.experiment{margin:1.6em 0;padding:24px;border:1px solid #d5dfcc;border-radius:18px;background:#fffef9;font:16px/1.5 "Segoe UI",sans-serif}
+.experiment .econ-graph{border:0;background:transparent;margin:20px 0 0;padding:0}
+.econ-graph figcaption{font:normal 25px/1.2 Georgia,serif;letter-spacing:-.03em}
+.econ-graph svg{display:block;width:100%;height:auto;max-width:545px;margin:10px auto 0;stroke:none;font:12px 'Segoe UI',sans-serif;fill:#445849}
+.gridline{stroke:#dee5d9;stroke-width:1}.axis{stroke:#738473;fill:none;stroke-width:1}
+.econ-graph .curve{stroke:currentColor;fill:currentColor;stroke-width:1}
+.econ-graph polyline{fill:none;stroke-width:2.6}.curve.c1 polyline{stroke-dasharray:6 5}
+.c0{color:#296649}.c1{color:#ae552d}
+.marker circle{fill:#fffbeb;stroke:#314933;stroke-width:2}.marker text{font-weight:700}
+.keys{display:flex;gap:6px 18px;flex-wrap:wrap;margin:10px 0;font-size:14px}
+.keys span:before{content:'';display:inline-block;width:20px;border-top:3px solid currentColor;vertical-align:middle;margin-right:7px}
+.keys .c1:before{border-top-style:dashed}
+.econ-range{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px;margin-bottom:14px}
+.econ-range output{background:#e9f0df;font-weight:600;padding:2px 12px;border-radius:8px}
+.econ-range input{grid-column:1/-1;width:100%;margin:0;height:22px;accent-color:#386445}
+.experiment button,.experiment select{background:#eff3e9;color:#35583b;padding:9px 12px;font-size:15px}
+.experiment select{display:block;width:100%;margin-top:8px}
+.econ-note{background:#edf3e8;padding:16px;border-radius:12px;margin-top:14px;line-height:1.55}
+.basket-bars>div{display:grid;grid-template-columns:82px 1fr 36px;align-items:center;gap:10px;margin:9px 0;font-size:14px;font-variant-numeric:tabular-nums}
+.basket-bars i{height:10px;border-radius:0 5px 5px 0;background:#adc5ac}.basket-bars .best i{background:#2f6846}.basket-bars .best{font-weight:bold}
+#econ-test fieldset{border:1px solid #d6dfcf;border-radius:14px;min-width:0;background:#fffef9}
+#econ-test legend{font-weight:bold;line-height:1.35}#econ-test input{width:18px;height:18px;accent-color:#35583b;vertical-align:middle}
+#econ-test label{border-radius:8px;cursor:pointer;font:16px/1.6 'Segoe UI',sans-serif}
+#econ-test label:has(:checked),#econ-test label:hover{background:#eef2e8}
+#econ-test button{background:#38583d;color:white;padding:10px 18px}
+#econ-test .right{border-color:#58845d}#econ-test .retry{border-color:#b17851}
+#econ-test [data-feedback]:empty{display:none}
+#econ-test output{display:block;margin:1em 0;font-weight:bold}
+@media(max-width:600px){.econ-graph,.experiment{padding:13px}.econ-graph figcaption{font-size:22px}.econ-graph svg{font-size:13px}.econ-body td,.econ-body th{padding:8px}.keys{font-size:13px}.econ-note{padding:12px}.econ-body .tablewrap{font-size:17px}}
