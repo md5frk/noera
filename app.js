@@ -25,12 +25,13 @@ function markdown(s){
  }end();return html.replace('<h3>Відповіді</h3>','<details><summary>Відповіді</summary>')+(html.includes('Відповіді</h3>')?'</details>':'')
 }
 let groups,all,active,scrollKey
-const label=(g)=>[t('Хімія','Chemistry'),t('Англійська','English'),t('Граматика','Grammar')][g]
+const label=(g)=>[t('Хімія','Chemistry'),t('Англійська','English'),t('Граматика','Grammar'),t('Економіка','Economics')][g]
 function library(){
  groups=[chem.map(([title,s],i)=>({id:'chem/'+(i+1),title,short:titles[i],body:markdown(s),section:i<3?'Повторення':i<6?'Будова сполук':i<12?'Вуглеводні':'Додатково'})),
  topics.flatMap((topic,i)=>topic[5].map((l,j)=>{let u=ukrainianTopics[i][2][j],r=[[2,7],[8,10],[12,12],[1,1],[13,13],[11,11]][i][j]
  return {id:i+'/'+j,title:t(u[0],l[0]),section:t(ukrainianTopics[i][0],topic[0]),body:'<p>'+t(u[1],l[1])+'</p><blockquote>'+l[2]+'</blockquote><p>'+t(u[3],l[6])+'</p><h2>'+t('У довіднику','Further reading')+'</h2><a class="row" href="#guide/'+r+'">'+guide[r][0]+icon('next')+'</a>'}})),
  guide.map(([title,body],i)=>({id:'guide/'+i,title:t(title,englishGuideTitles[i]||title),body:body.replace(/<p>\*<em>(.*?)<\/em>(.*?)\*\*\*<\/p>/g,'<h3>$1$2</h3>'),section:t('Довідник','Reference')}))]
+ groups.push(economicsCourse())
  all=groups.flatMap((g,k)=>g.map((x,i)=>Object.assign(x,{g:k,i})))
 }
 const find=id=>all.find(x=>x.id===id)
@@ -48,15 +49,15 @@ function chalkCover(g){
  const feather='M44 103Q72 68 135 18Q103 18 79 41L78 53L74 46Q56 65 57 88Q88 84 105 64L93 65L111 58Q129 34 135 18'
  const barbs='M61 82l3-16M65 78l4-20M71 73l3-18M77 67l12-31M83 62l14-31M90 56l18-28M100 48l20-24M68 79l23-9M75 73l19-8M83 66l25-12M90 59l24-12M96 52l24-12M103 46l19-11M110 40l16-10'
  const pen='<svg class="quill" viewBox="-68 0 316 120"><path class="ink" pathLength="1" d="M44 103Q74 101 112 105T151 102"/><g class="nib">'+paths(feather,2.5)+paths(barbs,1.65)+'</g></svg>'
- return grain+flecks+'<div class="sketch" style="filter:url(#chalk'+g+')">'+[atom,letters,pen][g]+'</div>'
+ return grain+flecks+'<div class="sketch" style="filter:url(#chalk'+g+')">'+[atom,letters,pen,'<svg viewBox="0 0 180 120"><path d="M38 18v77h108M44 85Q95 39 139 33M45 30Q101 34 138 88" stroke="currentColor" stroke-width="3" fill="none"/></svg>'][g]+'</div>'
 }
 function cover(g){
- let a=groups[g],n=g===2?a.length:12,x=find(get('last'+g,''))||a[0],count=a.slice(0,n).filter(y=>done.includes(y.id)).length
- return '<a class="card g'+g+'" href="#'+x.id+'"><div class="art" aria-hidden="true"><span class="edition">0'+(g+1)+'</span>'+chalkCover(g)+'</div><small>'+[t('10 клас · 12 параграфів','Grade 10 · 12 chapters'),t('12 уроків','12 lessons'),t('Довідник','Reference')+' · '+n][g]+'</small><h2>'+[t('Органічна хімія','Organic chemistry'),t('Англійська мова','English language'),t('Граматика','Grammar')][g]+'</h2><div class="line"><b style="width:'+100*count/n+'%"></b></div><div class="foot">'+count+' / '+n+icon('next')+'</div></a>'
+ let a=groups[g],n=g>=2?a.length:12,x=find(get('last'+g,''))||a[0],count=a.slice(0,n).filter(y=>done.includes(y.id)).length
+ return '<a class="card g'+g+'" href="#'+x.id+'"><div class="art" aria-hidden="true"><span class="edition">0'+(g+1)+'</span>'+chalkCover(g)+'</div><small>'+[t('10 клас · 12 параграфів','Grade 10 · 12 chapters'),t('12 уроків','12 lessons'),t('Довідник','Reference')+' · '+n,t('ОК 15–26 · 9 тем','Units 15–26 · 9 topics')][g]+'</small><h2>'+[t('Органічна хімія','Organic chemistry'),t('Англійська мова','English language'),t('Граматика','Grammar'),t('Економіка','Economics')][g]+'</h2><div class="line"><b style="width:'+100*count/n+'%"></b></div><div class="foot">'+count+' / '+n+icon('next')+'</div></a>'
 }
 function home(){
  let last=find(get('last',''))
- main.innerHTML='<div class="home"><section class="hero"><div><small>'+icon('book')+t('Особиста бібліотека','Personal library')+'</small><h1>'+t('Що почитаємо?','What shall we read?')+'</h1><p>'+t('Від будови молекул до будови речень.','From the structure of molecules to the structure of sentences.')+'</p><a class="primary" href="#'+(last?.id||'chem/1')+'">'+(last?t('Продовжити','Resume')+' · '+(last.short||last.title):t('Почати з хімії','Start chemistry'))+icon('next')+'</a></div>'+'<div class="scene">'+$('#drawing').innerHTML+'<b>✦</b><b>✦</b></div>'+'</section><div class="course-heading"><h2>'+t('Мої курси','My courses')+'</h2><button id="motion"></button></div><div class="cards">'+[0,1,2].map(cover).join('')+'</div></div>'
+ main.innerHTML='<div class="home"><section class="hero"><div><small>'+icon('book')+t('Особиста бібліотека','Personal library')+'</small><h1>'+t('Що почитаємо?','What shall we read?')+'</h1><p>'+t('Від будови молекул до будови речень.','From the structure of molecules to the structure of sentences.')+'</p><a class="primary" href="#'+(last?.id||'chem/1')+'">'+(last?t('Продовжити','Resume')+' · '+(last.short||last.title):t('Почати з хімії','Start chemistry'))+icon('next')+'</a></div>'+'<div class="scene">'+$('#drawing').innerHTML+'<b>✦</b><b>✦</b></div>'+'</section><div class="course-heading"><h2>'+t('Мої курси','My courses')+'</h2><button id="motion"></button></div><div class="cards">'+[0,1,2,3].map(cover).join('')+'</div></div>'
  watchCovers()
 }
 function reader(x){
@@ -127,13 +128,13 @@ function watchCovers(){
  control.onclick=()=>{
   put('coverMotion',!enabled())
   labelMotion()
-  document.querySelectorAll('.card').forEach(card=>card.syncMotion(card.inView))
+  document.querySelectorAll('.card:not(.g3)').forEach(card=>card.syncMotion(card.inView))
  }
  const introEnd=$('#splash').getAnimations().some(a=>a.playState==='running')?1760:0
  covers=new IntersectionObserver(entries=>{
   for(const e of entries)e.target.syncMotion(e.isIntersecting)
  },{threshold:0})
- document.querySelectorAll('.card').forEach((card,index)=>{
+ document.querySelectorAll('.card:not(.g3)').forEach((card,index)=>{
   let running=[]
   function play(wait){
    const animate=(node,frames,duration,delay=0,easing='cubic-bezier(.32,0,.2,1)')=>{
@@ -202,7 +203,7 @@ function watchCovers(){
  })
 }
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>{
- document.querySelectorAll('.card').forEach(card=>{if(!card.labelMotion)return;card.labelMotion();card.syncMotion(card.inView)})
+ document.querySelectorAll('.card:not(.g3)').forEach(card=>{if(!card.labelMotion)return;card.labelMotion();card.syncMotion(card.inView)})
 })
 // All layers share the original texture, size and registration.
 {
