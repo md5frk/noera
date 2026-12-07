@@ -185,39 +185,14 @@ function watchCovers(){
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>{
  document.querySelectorAll('.card').forEach(card=>{if(!card.labelMotion)return;card.labelMotion();card.syncMotion(card.inView)})
 })
- 
-// A fresh object URL gives every hover its own GIF timeline.
+// All layers share the original texture, size and registration.
 {
- const brand=$('.logo'), emblem=brand.querySelector('.emblem')
- const source=$('#splash img').src
- const gif=source.startsWith('file:')?Promise.resolve(null):fetch(source).then(r=>r.ok?r.blob():null).catch(()=>null)
- let stop=()=>{},sequence=0
- async function animateBrand(){
-  const id=++sequence
-  stop()
-  const blob=await gif
-  if(id!==sequence)return
-  const url=blob?URL.createObjectURL(blob):source+'?play='+id
-  const frame=new Image()
-  let timer
-  frame.alt=''
-  frame.className='moon-play'
-  stop=()=>{
-   clearTimeout(timer)
-   frame.onload=frame.onerror=null
-   frame.remove()
-   emblem.classList.remove('playing')
-   if(blob)URL.revokeObjectURL(url)
-   stop=()=>{}
-  }
-  frame.onload=()=>{
-   emblem.append(frame)
-   emblem.classList.add('playing')
-   timer=setTimeout(stop,1600)
-  }
-  frame.onerror=stop
-  frame.src=url
+ const emblem=document.querySelector('.logo .emblem')
+ const moon=emblem.querySelector('img')
+ moon.className='crescent'
+ for(const name of ['spark','ray upper','ray middle','ray lower']){
+  const layer=moon.cloneNode(false)
+  layer.className=name
+  emblem.append(layer)
  }
- brand.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')animateBrand()})
- brand.addEventListener('focus',()=>{if(brand.matches(':focus-visible'))animateBrand()})
 }
